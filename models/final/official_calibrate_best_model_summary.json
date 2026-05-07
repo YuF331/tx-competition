@@ -1,0 +1,83 @@
+{
+  "checkpoint": "models/final/best_model.pt",
+  "hierarchy_layout": "legacy_4avoid_2combat",
+  "split_seeds": [
+    42,
+    52,
+    62
+  ],
+  "search_mode": "fine",
+  "scoring_formula": "0.7 * major-category accuracy + 0.3 * exact-action accuracy",
+  "base": {
+    "params": {
+      "behavior_alpha": 0.175,
+      "decision_alpha": 0.325,
+      "gate_factor": 0.15,
+      "combat_scale": 1.06,
+      "rescue_scale": 0.92,
+      "action_scale": 0.92,
+      "skill_scale": 1.0,
+      "grenade_scale": 0.92
+    },
+    "mean_composite_score": 0.8923333333333333,
+    "std_composite_score": 0.010304419923452643,
+    "mean_decision_acc": 0.9500000000000001,
+    "mean_behavior_acc": 0.7577777777777778,
+    "split_metrics": [
+      {
+        "split_seed": 42,
+        "decision_acc": 0.9388888888888889,
+        "behavior_acc": 0.7377777777777778,
+        "composite_score": 0.8785555555555555
+      },
+      {
+        "split_seed": 52,
+        "decision_acc": 0.9566666666666667,
+        "behavior_acc": 0.7788888888888889,
+        "composite_score": 0.9033333333333333
+      },
+      {
+        "split_seed": 62,
+        "decision_acc": 0.9544444444444444,
+        "behavior_acc": 0.7566666666666667,
+        "composite_score": 0.8951111111111111
+      }
+    ]
+  },
+  "best": {
+    "params": {
+      "behavior_alpha": 0.175,
+      "decision_alpha": 0.35,
+      "gate_factor": 0.15,
+      "combat_scale": 1.08,
+      "rescue_scale": 0.92,
+      "action_scale": 0.92,
+      "skill_scale": 1.02,
+      "grenade_scale": 0.92
+    },
+    "mean_composite_score": 0.8928148148148148,
+    "std_composite_score": 0.00927065964834761,
+    "mean_decision_acc": 0.9503703703703703,
+    "mean_behavior_acc": 0.7585185185185185,
+    "split_metrics": [
+      {
+        "split_seed": 42,
+        "decision_acc": 0.9411111111111111,
+        "behavior_acc": 0.74,
+        "composite_score": 0.8807777777777778
+      },
+      {
+        "split_seed": 52,
+        "decision_acc": 0.9566666666666667,
+        "behavior_acc": 0.7788888888888889,
+        "composite_score": 0.9033333333333333
+      },
+      {
+        "split_seed": 62,
+        "decision_acc": 0.9533333333333334,
+        "behavior_acc": 0.7566666666666667,
+        "composite_score": 0.8943333333333333
+      }
+    ]
+  }
+}

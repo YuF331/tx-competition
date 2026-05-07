@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environments
+.venv/
+venv/
+env/
+
+# Raw competition data and generated outputs
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/README.md
+outputs/*
+!outputs/.gitkeep
+runs/
+logs/
+*.log
+*.jsonl
+
+# Large or redistributed source packages
+*.tar
+*.zip
+*.rar
+*.7z
+*.docx
+*.pdf
+*.rtf
+
+# Model checkpoints: keep only the final compact checkpoint.
+*.pt
+*.pth
+*.ckpt
+!models/final/best_model.pt
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

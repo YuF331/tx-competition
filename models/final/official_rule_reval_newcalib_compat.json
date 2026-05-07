@@ -1,0 +1,28 @@
+{
+  "checkpoint": "models/final/best_model.pt",
+  "calibration_summary": "models/final/official_calibrate_best_model_summary.json",
+  "split_metrics": [
+    {
+      "decision_acc": 0.9422222222222222,
+      "behavior_acc": 0.7377777777777778,
+      "composite_score": 0.8808888888888888,
+      "split_seed": 42
+    },
+    {
+      "decision_acc": 0.96,
+      "behavior_acc": 0.7822222222222223,
+      "composite_score": 0.9066666666666666,
+      "split_seed": 52
+    },
+    {
+      "decision_acc": 0.9577777777777777,
+      "behavior_acc": 0.7577777777777778,
+      "composite_score": 0.8977777777777778,
+      "split_seed": 62
+    }
+  ],
+  "mean_composite_score": 0.8951111111111111,
+  "mean_decision_acc": 0.9533333333333333,
+  "mean_behavior_acc": 0.7592592592592592,
+  "scoring_formula": "0.7 * major-category accuracy + 0.3 * exact-action accuracy"
+}

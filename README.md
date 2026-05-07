@@ -73,9 +73,14 @@ python src\apply_best_calibration_submit.py `
 
 ## 公开注意事项
 
-这个仓库已经排除了约 691MB 的测试日志目录、71MB 原始压缩包、包含姓名学校手机号的提交 zip，以及训练过程产生的大缓存。发布到 GitHub 前，建议再执行一次：
+本项目仅用于个人学习复盘，如有侵权行为将立即删除。
+
+这个仓库已经排除了约 691MB 的测试日志目录、71MB 原始压缩包、包含姓名学校手机号的提交 zip，以及训练过程产生的大缓存。发布到 GitHub 前，建议把下面第一行的占位符替换成你自己的真实敏感词后再执行检查；不要直接复制占位符原文当作最终检查。
 
 ```powershell
-rg -n "<your-phone>|<your-name>|<your-school>|C:\\Users\\<your-user>|<local-contest-dir>" . --glob "!README.md" --glob "!docs/github_publish.md"
-git status --ignored
+$privacyPattern = "<your-phone>|<your-name>|<your-school>|C:\\Users\\<your-user>|<local-contest-dir>|<your-git-email-or-user>"
+rg -a -n $privacyPattern . --hidden --glob "!/.git/**" --glob "!README.md" --glob "!docs/github_publish.md"
+git status --ignored --short
 ```
+
+`rg` 没有输出表示未命中这些敏感词；`git status --ignored --short` 中被忽略文件会以 `!!` 开头，确认原始数据、缓存和中间模型没有被误加入 Git。

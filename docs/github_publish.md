@@ -2,11 +2,16 @@
 
 ## 发布前检查
 
+本项目仅用于个人学习复盘，如有侵权行为将立即删除。
+
 ```powershell
 cd path\to\game-security-ai-competition-2026
-rg -n "<your-phone>|<your-name>|<your-school>|C:\\Users\\<your-user>|<local-contest-dir>" . --glob "!README.md" --glob "!docs/github_publish.md"
-git status --ignored
+$privacyPattern = "<your-phone>|<your-name>|<your-school>|C:\\Users\\<your-user>|<local-contest-dir>|<your-git-email-or-user>"
+rg -a -n $privacyPattern . --hidden --glob "!/.git/**" --glob "!README.md" --glob "!docs/github_publish.md"
+git status --ignored --short
 ```
+
+第一行是模板，发布前需要替换成自己的真实姓名、学校、手机号、本机目录、Git 邮箱或用户名等敏感词。`rg` 没有输出才表示未命中；`git status --ignored --short` 中被忽略文件会以 `!!` 开头。
 
 确认以下内容没有进入暂存区：
 
